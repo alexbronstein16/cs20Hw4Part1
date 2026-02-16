@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Joe's Hotdog Stand</title>
+</head>
+
+<body>
+
+    <h1>Joe's Hotdog Stand Order</h1>
+
+
+    <script>
+        // menu alert
+        alert(
+            "Welcome to Joe's Hotdog Stand!\n\n" +
+            "Menu:\n" +
+            "Hotdog: $5.25\n" +
+            "French Fries: $3.75\n" +
+            "Drink: $2.50\n\n" +
+            "Specials:\n" +
+            "Joe's Meal Deal: $10 (Hotdog + Fries + Drink)\n" +
+            "10% discount on orders $30 or more"
+        );
+
+
+        //constatns for price
+        const hotdog_price = 5.25;
+        const french_fries_price = 3.75;
+        const drink_price = 2.50;
+
+        //prompt user
+        meal_adj_hotdog_count = hotdog_count = parseInt(prompt("How many hotdogs do you want?"));
+        meal_adj_fries_count = fries_count = parseInt(prompt("How many fries do you want?"));
+        meal_adj_bev_count = bev_count = parseInt(prompt("How many drinks do you want?"));
+
+
+
+        //show money function (takes float and returns string money amount to 2 decimal places)
+
+        function showMoney(amount)
+        {
+            //rounds to nearest int
+            amountx100 = Math.round(amount * 100)
+            //turn to string and insert decimal
+            str = amountx100.toString();
+
+            //properly insert decimal
+            if (str.length == 1){
+                //less than 10 cents
+                return "0.0" + str
+            }
+            else if(str.length == 2){
+                //less than 1 dollar
+                return "0." + str
+            }else{
+                //adds decimal in corret location
+                return str.slice(0, -2) + "." + str.slice(-2);
+
+            }
+
+        }
+
+        //calculate total
+        total = 0;
+        discount = 0;
+        //first check meal deal
+        meal_deal_count = Math.min(hotdog_count, fries_count, bev_count);
+        //adjust total
+        total += 10 * meal_deal_count;
+        //subtract all meal deal items
+        meal_adj_hotdog_count -= meal_deal_count;
+        meal_adj_fries_count -= meal_deal_count;
+        meal_adj_bev_count -= meal_deal_count;
+
+        //now manually add remaining
+        total += meal_adj_hotdog_count * hotdog_price + meal_adj_fries_count * french_fries_price + meal_adj_bev_count * drink_price;
+        pre_discount_total = total;
+
+        //joes offer
+        if (total >= 30){
+            discount = total * 0.1;
+        }
+        //no need for else (discount automatically 0)
+        //update subtotal
+        total -= discount;
+        discounted_total = total;
+
+        //sales tax
+        tax = total * 0.0625;
+        total += tax;
+
+        //display
+        document.write("Number of hotdogs: " + hotdog_count + ", Cost: $"+ showMoney(hotdog_count *hotdog_price) + "<br>" +
+        "Number of french fries: " + fries_count + ", Cost: $"+ showMoney(fries_count * french_fries_price) + "<br>" + 
+        "Number of drinks: " + bev_count + ", Cost: $" + showMoney(bev_count * drink_price) +"<br>" +"<br>" +
+        "Subtotal (adjusted for meals): $" + showMoney(pre_discount_total) + "<br>"
+        );
+        //if applicable show discount and subtotal after it
+        if (discount != 0){
+            document.write("<br>" + "Discounts: $" + showMoney(discount) +  "<br>" +
+            "Subtotal after discount: $" + showMoney(discounted_total) +  "<br>"
+            );
+        }
+        //tax and final
+        document.write("Tax: $" + showMoney(tax) +  "<br>" +"<br>" + 
+        "Final Total: $" + showMoney(total)
+        );
+
+
+     
+
+
+        
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
